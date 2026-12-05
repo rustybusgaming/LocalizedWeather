@@ -1,5 +1,6 @@
 package net.fentbusgaming.localweather.network;
 
+import net.fentbusgaming.localweather.weather.StormAltitude;
 import net.fentbusgaming.localweather.weather.WeatherZone;
 import net.fentbusgaming.localweather.weather.WeatherZoneManager;
 import net.minecraft.client.Minecraft;
@@ -52,6 +53,12 @@ public final class ClientWeatherHandler {
     private static double smoothStormDirX = 0;
     private static double smoothStormDirZ = 0;
     private static float smoothStormIntensity = 0f;
+
+    /**
+     * How much of the weather reaches the player's height: 1 under the storm
+     * deck, 0 once they have climbed above it and the sky is clear.
+     */
+    private static float altitudeVisibility = 1f;
 
     /**
      * Whether vanilla's cloud layer is currently hidden in favour of the storm
@@ -226,6 +233,14 @@ public final class ClientWeatherHandler {
         // Compute storm direction: weighted average direction toward all nearby stormy zones
         computeStormDirection(playerX, playerZ, playerZoneX, playerZoneZ);
 
+        // Above the storm deck the weather is underneath the player: no rain
+        // falls on them and the sky overhead is clear. Thunder can still be
+        // heard from below; only what the player sees and is rained on fades.
+        altitudeVisibility = StormAltitude.weatherVisibility(client.player.getY());
+        targetRainGradient *= altitudeVisibility;
+        targetThunderGradient *= altitudeVisibility;
+        if (altitudeVisibility <= 0.0f) currentZoneWeather = WeatherZone.WeatherType.CLEAR;
+
         if (hidingVanillaClouds) {
             if (targetRainGradient < SHOW_CLOUDS_BELOW) hidingVanillaClouds = false;
         } else if (targetRainGradient > HIDE_CLOUDS_ABOVE) {
@@ -341,7 +356,7 @@ public final class ClientWeatherHandler {
         // Use a wide cone: (dot+0.3) so some darkening even at 90 degrees
         float facing = Math.max(0f, (float) (dot + 0.3) / 1.3f);
 
-        return facing * smoothStormIntensity * 0.55f;
+        return facing * smoothStormIntensity * altitudeVisibility * 0.55f;
     }
 
     /**
@@ -349,7 +364,7 @@ public final class ClientWeatherHandler {
      * for when the player is near or inside a storm. Used for ambient sky tint.
      */
     public static float getStormProximityDarkening() {
-        return smoothStormIntensity * 0.3f;
+        return smoothStormIntensity * altitudeVisibility * 0.3f;
     }
 
     /**
