@@ -219,6 +219,7 @@ change needs no restart.
 | `storm-cells` | `true` | travelling single-cell storms, with their rain wall and bands |
 | `storm-cells-max` | 4 | how many can exist in a world at once |
 | `suppress-vanilla-weather` | `true` | off lets vanilla run its own cycle alongside the zones |
+| `clear-above-clouds` | `true` | nothing above the storm clouds (y=191) is rained on; off lets rain reach any height. Players see a clear sky up there either way |
 
 `LocalWeatherConfig` lives in `src/shared/java` and touches no Minecraft or
 loader API, so one file serves every loader and every version with no
