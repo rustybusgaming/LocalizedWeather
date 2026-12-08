@@ -2,7 +2,12 @@
 
 All notable changes to Localized Weather will be documented in this file.
 
-## [Unreleased]
+## [1.5.0] - 2026-12-08
+
+The sky clears once you climb above a storm, and servers get a setting to keep rain reaching that high if they prefer.
+
+### Added
+- **`clear-above-clouds` config setting**, on by default. With it on, nothing above the storm clouds (y=191) counts as rained on. Turn it off in `config/localweather.properties` to let rain reach any height again, as before this release. It only changes what the server treats as rained on: players still see a clear sky above the clouds either way, because the clouds are drawn at a fixed height
 
 ### Fixed
 - **Flying above a storm still left you under it.** Climbing over the storm clouds kept the rain falling, the sky grey and the fog close, as if the storm were above you wherever you went. The storm deck tops out at about y=191, where the rain wall starts falling from, and now the weather fades out as you climb through it: full weather up to y=187, then gradually clearer until the sky is clear from y=203. Rain particles, the sky and fog tint, and the darkening toward nearby storms all fade together. The server agrees: nothing above y=191 counts as rained on, so a fire on a mountain peak above the clouds keeps burning and a cauldron up there stays dry. Thunder can still be heard from below
