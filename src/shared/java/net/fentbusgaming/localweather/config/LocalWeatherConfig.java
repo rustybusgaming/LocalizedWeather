@@ -53,6 +53,7 @@ public final class LocalWeatherConfig {
     private final boolean stormCellsEnabled;
     private final int stormCellsMax;
     private final boolean suppressVanillaWeather;
+    private final boolean clearAboveClouds;
 
     private LocalWeatherConfig(Properties p) {
         int clearMin = minutes(p, "clear-minutes-min", DEFAULT_CLEAR_MIN_MINUTES);
@@ -76,6 +77,7 @@ public final class LocalWeatherConfig {
         this.stormCellsEnabled = bool(p, "storm-cells", true);
         this.stormCellsMax = clamp(integer(p, "storm-cells-max", DEFAULT_STORM_CELLS_MAX), 0, 64);
         this.suppressVanillaWeather = bool(p, "suppress-vanilla-weather", true);
+        this.clearAboveClouds = bool(p, "clear-above-clouds", true);
     }
 
     private static LocalWeatherConfig get() {
@@ -169,7 +171,13 @@ public final class LocalWeatherConfig {
                 + "# Localized weather replaces vanilla's global weather by default. Turn\n"
                 + "# this off to let vanilla run its own weather cycle alongside the zones,\n"
                 + "# which means rain in the sky that the zones did not put there.\n"
-                + "suppress-vanilla-weather = true\n").getBytes("UTF-8"));
+                + "suppress-vanilla-weather = true\n"
+                + "\n"
+                + "# Rain falls from the storm clouds, which top out at about y=191, so\n"
+                + "# nothing above them is rained on: fires keep burning and cauldrons stay\n"
+                + "# dry. Turn this off to let rain reach any height, as before 1.5.0.\n"
+                + "# Players still see a clear sky above the clouds either way.\n"
+                + "clear-above-clouds = true\n").getBytes("UTF-8"));
     }
 
     private static int minutes(Properties p, String key, int fallback) {
@@ -212,6 +220,7 @@ public final class LocalWeatherConfig {
     public static boolean stormCellsEnabled() { return get().stormCellsEnabled; }
     public static int stormCellsMax() { return get().stormCellsMax; }
     public static boolean suppressVanillaWeather() { return get().suppressVanillaWeather; }
+    public static boolean clearAboveClouds() { return get().clearAboveClouds; }
 
     /** A one-line summary for the startup log. */
     public static String summary() {
@@ -220,6 +229,7 @@ public final class LocalWeatherConfig {
                 + "min, rain " + (c.wetTicksMin / TICKS_PER_MINUTE) + "-" + (c.wetTicksMax / TICKS_PER_MINUTE)
                 + "min, lightning " + (c.lightningEnabled ? "1 in " + c.lightningRarity : "off")
                 + ", storm cells " + (c.stormCellsEnabled ? String.valueOf(c.stormCellsMax) : "off")
-                + ", vanilla weather " + (c.suppressVanillaWeather ? "suppressed" : "left alone");
+                + ", vanilla weather " + (c.suppressVanillaWeather ? "suppressed" : "left alone")
+                + ", rain above clouds " + (c.clearAboveClouds ? "off" : "on");
     }
 }

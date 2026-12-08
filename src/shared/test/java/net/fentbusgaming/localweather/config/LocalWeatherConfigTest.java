@@ -36,6 +36,14 @@ class LocalWeatherConfigTest {
         assertTrue(LocalWeatherConfig.stormCellsEnabled());
         assertEquals(4, LocalWeatherConfig.stormCellsMax());
         assertTrue(LocalWeatherConfig.suppressVanillaWeather());
+        assertTrue(LocalWeatherConfig.clearAboveClouds());
+    }
+
+    @Test
+    void rainAboveTheCloudsCanBeTurnedBackOn() {
+        use("clear-above-clouds", "false");
+        assertFalse(LocalWeatherConfig.clearAboveClouds());
+        assertTrue(LocalWeatherConfig.summary().endsWith("rain above clouds on"));
     }
 
     @Test

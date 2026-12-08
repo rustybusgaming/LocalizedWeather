@@ -1,5 +1,6 @@
 package net.fentbusgaming.localweather.mixin;
 
+import net.fentbusgaming.localweather.config.LocalWeatherConfig;
 import net.fentbusgaming.localweather.weather.StormAltitude;
 import net.fentbusgaming.localweather.weather.WeatherZone;
 import net.fentbusgaming.localweather.weather.StormCellManager;
@@ -28,7 +29,8 @@ public abstract class RainAtMixin {
 
         // Rain falls from the storm deck, so nothing above it is rained on.
         // Vanilla answers false here anyway, since its own weather is off.
-        if (!StormAltitude.rainReaches(pos.getY())) return;
+        // A server can turn this off to let rain reach any height again.
+        if (LocalWeatherConfig.clearAboveClouds() && !StormAltitude.rainReaches(pos.getY())) return;
 
         if (!wetAt(world, pos)) {
             return;
