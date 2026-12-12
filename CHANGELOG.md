@@ -7,6 +7,9 @@ All notable changes to Localized Weather will be documented in this file.
 ### Added
 - **Minecraft 26.4**, built with `-Pmc=26.4` against Fabric API 0.169.3+26.4 and published as a full release, not an alpha like the snapshot jars. It is Fabric only, like the snapshot targets, and needs Fabric Loader 0.20, which that Fabric API requires. The 26.x code is shared with 26.3, using the same client variant
 
+### Changed
+- **Build tooling: Loom 1.19.7 and Gradle 9.8.2**, up from Loom 1.16.3 and Gradle 9.7.1. Minecraft 26.4 ships LWJGL as `3.4.3-mojang`, and Loom 1.18 and older stopped while setting up the game, because they read the last part of that version as a number. Loom 1.19 handles it and needs Gradle 9.8. Gradle runs on Java 25, as it already does in CI. Nothing changes for players
+
 ## [1.5.0] - 2026-12-08
 
 The sky clears once you climb above a storm, and servers get a setting to keep rain reaching that high if they prefer.
