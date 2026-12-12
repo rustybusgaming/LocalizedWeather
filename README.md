@@ -9,7 +9,7 @@
 Rain, snow, hail and thunderstorms happen independently across the world — you can stand in sunshine and watch a storm roll in over the hills.
 
 [![Build](https://github.com/rustybusgaming/LocalizedWeather/actions/workflows/build.yml/badge.svg)](https://github.com/rustybusgaming/LocalizedWeather/actions/workflows/build.yml)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.9%20%E2%80%93%2026.2-brightgreen)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.9%20%E2%80%93%2026.4-brightgreen)](https://www.minecraft.net/)
 [![Loader](https://img.shields.io/badge/loader-Fabric%20%7C%20Quilt%20%7C%20NeoForge%20%7C%20Forge-dbd0b4)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-21%20%7C%2025-orange)](https://adoptium.net/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -103,11 +103,14 @@ For example, on Minecraft 26.1.2: `localweather-1.5.0+26.1.2.jar` for Fabric,
 | 26.1, 26.1.1, 26.1.2 | `-Pmc=26.1.2` (default) | 0.155.3+26.1.2 | 25 |
 | 26.2 | `-Pmc=26.2` | 0.159.0+26.2 | 25 |
 | 26.3 | `-Pmc=26.3` | 0.161.0+26.3 | 25 |
+| 26.4 | `-Pmc=26.4` | 0.169.3+26.4 | 25 |
 | 26.4-snapshot-1 | `-Pmc=26.4-snapshot-1` | 0.161.1+26.4 | 25 |
 | 26.4-snapshot-2 | `-Pmc=26.4-snapshot-2` | 0.162.1+26.4 | 25 |
 | 26.4-snapshot-3 | `-Pmc=26.4-snapshot-3` | 0.162.2+26.4 | 25 |
 | 26.4-snapshot-4 | `-Pmc=26.4-snapshot-4` | 0.164.0+26.4 | 25 |
 | 26.4-snapshot-5 | `-Pmc=26.4-snapshot-5` | 0.165.0+26.4 | 25 |
+
+26.4 needs Fabric Loader 0.20 or newer.
 
 Each 26.4 snapshot has its own jar, built against the Fabric API made for that
 snapshot. They are Fabric only. Snapshots 4 and 5 need Fabric Loader 0.20 or

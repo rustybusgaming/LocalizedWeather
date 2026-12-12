@@ -23,6 +23,7 @@ tag/branch. The `1.3.x` line is the last release for 1.21.x.
 | `26.1.2` | `v26` | 26.1, 26.1.1, 26.1.2 | 0.155.3+26.1.2 | 25 |
 | `26.2` | `v26` | 26.2 | 0.159.0+26.2 | 25 |
 | `26.3` | `v26` | 26.3 | 0.161.0+26.3 | 25 |
+| `26.4` | `v26` | 26.4 | 0.169.3+26.4 | 25 |
 | `26.4-snapshot-1` | `v26` | 26.4-snapshot-1 | 0.161.1+26.4 | 25 |
 | `26.4-snapshot-2` | `v26` | 26.4-snapshot-2 | 0.162.1+26.4 | 25 |
 | `26.4-snapshot-3` | `v26` | 26.4-snapshot-3 | 0.162.2+26.4 | 25 |
@@ -34,8 +35,8 @@ for that snapshot, because vanilla code can move between snapshots. When a new
 snapshot lands, copy the newest `versions/26.4-snapshot-N.properties`, bump its
 `minecraft_version`, `fabric_api_version` and `game_versions`, and add it to the
 target lists in `build.yml` and `release.yml`. They are Fabric only. Snapshots 4
-and 5 set `loader_version=0.20.1`, because Fabric API's builds for them need
-loader 0.20, while every other target stays on the default.
+and 5 and the 26.4 release set `loader_version=0.20.1`, because Fabric API's
+builds for them need loader 0.20, while every other target stays on the default.
 
 ### Why each 1.21.x point release needs its own line
 
@@ -139,7 +140,7 @@ file:
 | Directory | Applies to |
 | --------- | ---------- |
 | `src/v26/client26_1/java` | 26.1, 26.1.1, 26.1.2, 26.2 |
-| `src/v26/client26_3/java` | 26.3, 26.4 snapshots |
+| `src/v26/client26_3/java` | 26.3, 26.4 and the 26.4 snapshots |
 
 Each is named for the first Minecraft version whose shape it matches and covers
 every later version until the next one. Everything else in the line —

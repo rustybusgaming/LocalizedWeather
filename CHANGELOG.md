@@ -2,6 +2,11 @@
 
 All notable changes to Localized Weather will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- **Minecraft 26.4**, built with `-Pmc=26.4` against Fabric API 0.169.3+26.4 and published as a full release, not an alpha like the snapshot jars. It is Fabric only, like the snapshot targets, and needs Fabric Loader 0.20, which that Fabric API requires. The 26.x code is shared with 26.3, using the same client variant
+
 ## [1.5.0] - 2026-12-08
 
 The sky clears once you climb above a storm, and servers get a setting to keep rain reaching that high if they prefer.
