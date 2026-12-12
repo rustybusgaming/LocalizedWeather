@@ -116,8 +116,10 @@ API holds still.
 
 ### Toolchain
 
-26.x needs **Java 25** and **Gradle 9.5+** (Loom 1.17 requires it; the wrapper is
-pinned to 9.7.1 — use `gradlew`, not a system Gradle). The Foojay toolchain
+26.x needs **Java 25** and **Gradle 9.8+** (Loom 1.19 requires it, and 26.4
+needs Loom 1.19; the wrapper is pinned to 9.8.2 — use `gradlew`, not a system
+Gradle). Gradle itself must run on Java 25, because Loom 1.18 and newer refuse
+an older JVM. The Foojay toolchain
 resolver is applied in `settings.gradle`, so Gradle downloads a matching JDK
 itself rather than failing with "Cannot find a Java installation ... matching:
 {languageVersion=25}".
