@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fentbusgaming.localweather.LocalWeatherMod;
 import net.fentbusgaming.localweather.weather.StormCell;
 import net.fentbusgaming.localweather.weather.WeatherZone;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -43,7 +44,7 @@ public final class WeatherPackets {
     // -------------------------------------------------------------------------
 
     public static void sendWeatherUpdate(ServerPlayer player, WeatherZone zone) {
-        ServerPlayNetworking.send(player, new WeatherPayloads.WeatherUpdatePayload(
+        sendIfModded(player, new WeatherPayloads.WeatherUpdatePayload(
                 zone.getCurrentWeather().ordinal(),
                 zone.getTargetWeather().ordinal(),
                 zone.getTransitionProgress(),
@@ -53,12 +54,12 @@ public final class WeatherPackets {
     }
 
     public static void sendWindUpdate(ServerPlayer player, double windDirX, double windDirZ) {
-        ServerPlayNetworking.send(player,
+        sendIfModded(player,
                 new WeatherPayloads.WindUpdatePayload((float) windDirX, (float) windDirZ));
     }
 
     public static void sendStormCell(ServerPlayer player, StormCell cell) {
-        ServerPlayNetworking.send(player, new WeatherPayloads.StormCellPayload(
+        sendIfModded(player, new WeatherPayloads.StormCellPayload(
                 cell.getId(),
                 cell.getX(),
                 cell.getZ(),
@@ -67,5 +68,17 @@ public final class WeatherPackets {
                 cell.getRadius(),
                 cell.getIntensity()
         ));
+    }
+
+    /**
+     * Players without the mod can join a Fabric server: the mod registers no
+     * blocks, items or other synced content. Their client never registered
+     * these channels, so they are skipped instead of being sent payloads they
+     * cannot read; they have nothing to draw the weather with anyway.
+     */
+    private static void sendIfModded(ServerPlayer player, CustomPacketPayload payload) {
+        if (ServerPlayNetworking.canSend(player, payload.type())) {
+            ServerPlayNetworking.send(player, payload);
+        }
     }
 }

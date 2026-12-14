@@ -75,8 +75,8 @@ Storms further away than the fog horizon are not culled. Their geometry is proje
 
 ## Requirements
 
-- Minecraft **1.21.9 – 1.21.11**, or **26.1 – 26.2** (see the version table below)
-- **Fabric Loader 0.19.2+** on 1.21.x, **0.19.5+** on 26.x
+- Minecraft **1.21.9 – 1.21.11**, or **26.1 – 26.4** (see the version table below)
+- **Fabric Loader 0.19.2+** on 1.21.x, **0.19.5+** on 26.1 – 26.3, **0.20+** on 26.4
 - **Fabric API**
 - Java 21 on 1.21.x, Java 25 on 26.x
 
@@ -92,6 +92,25 @@ For example, on Minecraft 26.1.2: `localweather-1.5.0+26.1.2.jar` for Fabric,
 `localweather-1.5.0+26.1.2-neoforge.jar` for NeoForge.
 
 **Optional:** [Mod Menu](https://modrinth.com/mod/modmenu) for in-game mod info.
+
+### On a server: do players need it?
+
+Install it on the server. Players can choose whether to install it too: anyone
+can join without it, on Fabric, NeoForge and Forge alike.
+
+| | With the mod | Without the mod |
+| --- | :-: | :-: |
+| Can join the server | ✅ | ✅ |
+| Sees rain, snow, hail, storm clouds and the darker sky | ✅ | ❌ clear sky |
+| Sees and hears lightning in thunderstorms | ✅ | ✅ |
+| Weather affects the world (fires go out, cauldrons fill, snow settles) | ✅ | ✅ |
+| `/localweather` shows the weather where you stand | ✅ | ✅ |
+
+The weather itself runs on the server, so it is the same for everyone. What a
+player without the mod is missing is the drawing of it: the mod replaces
+Minecraft's world-wide weather with its zones, and only the mod can show them.
+So they get a clear sky even in a storm, while the rain still does everything
+rain does around them. Install it on both sides to see the weather.
 
 ## Versions & loaders
 
