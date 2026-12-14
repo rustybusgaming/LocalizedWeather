@@ -174,12 +174,12 @@ public final class WeatherPackets {
                 zone.getZoneX(),
                 zone.getZoneZ()
         );
-        ServerPlayNetworking.send(player, payload);
+        sendIfModded(player, payload);
     }
 
     public static void sendWindUpdate(ServerPlayerEntity player, double windDirX, double windDirZ) {
         WindUpdatePayload payload = new WindUpdatePayload((float) windDirX, (float) windDirZ);
-        ServerPlayNetworking.send(player, payload);
+        sendIfModded(player, payload);
     }
 
     public static void sendStormCell(ServerPlayerEntity player, StormCell cell) {
@@ -192,6 +192,18 @@ public final class WeatherPackets {
                 cell.getRadius(),
                 cell.getIntensity()
         );
-        ServerPlayNetworking.send(player, payload);
+        sendIfModded(player, payload);
+    }
+
+    /**
+     * Players without the mod can join a Fabric server: the mod registers no
+     * blocks, items or other synced content. Their client never registered
+     * these channels, so they are skipped instead of being sent payloads they
+     * cannot read; they have nothing to draw the weather with anyway.
+     */
+    private static void sendIfModded(ServerPlayerEntity player, CustomPayload payload) {
+        if (ServerPlayNetworking.canSend(player, payload.getId())) {
+            ServerPlayNetworking.send(player, payload);
+        }
     }
 }

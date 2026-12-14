@@ -9,7 +9,7 @@
 Rain, snow, hail and thunderstorms happen independently across the world — you can stand in sunshine and watch a storm roll in over the hills.
 
 [![Build](https://github.com/rustybusgaming/LocalizedWeather/actions/workflows/build.yml/badge.svg)](https://github.com/rustybusgaming/LocalizedWeather/actions/workflows/build.yml)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.9%20%E2%80%93%2026.2-brightgreen)](https://www.minecraft.net/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.9%20%E2%80%93%2026.4-brightgreen)](https://www.minecraft.net/)
 [![Loader](https://img.shields.io/badge/loader-Fabric%20%7C%20Quilt%20%7C%20NeoForge%20%7C%20Forge-dbd0b4)](https://fabricmc.net/)
 [![Java](https://img.shields.io/badge/Java-21%20%7C%2025-orange)](https://adoptium.net/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -75,8 +75,8 @@ Storms further away than the fog horizon are not culled. Their geometry is proje
 
 ## Requirements
 
-- Minecraft **1.21.9 – 1.21.11**, or **26.1 – 26.2** (see the version table below)
-- **Fabric Loader 0.19.2+** on 1.21.x, **0.19.5+** on 26.x
+- Minecraft **1.21.9 – 1.21.11**, or **26.1 – 26.4** (see the version table below)
+- **Fabric Loader 0.19.2+** on 1.21.x, **0.19.5+** on 26.1 – 26.3, **0.20+** on 26.4
 - **Fabric API**
 - Java 21 on 1.21.x, Java 25 on 26.x
 
@@ -93,6 +93,25 @@ For example, on Minecraft 26.1.2: `localweather-1.5.0+26.1.2.jar` for Fabric,
 
 **Optional:** [Mod Menu](https://modrinth.com/mod/modmenu) for in-game mod info.
 
+### On a server: do players need it?
+
+Install it on the server. Players can choose whether to install it too: anyone
+can join without it, on Fabric, NeoForge and Forge alike.
+
+| | With the mod | Without the mod |
+| --- | :-: | :-: |
+| Can join the server | ✅ | ✅ |
+| Sees rain, snow, hail, storm clouds and the darker sky | ✅ | ❌ clear sky |
+| Sees and hears lightning in thunderstorms | ✅ | ✅ |
+| Weather affects the world (fires go out, cauldrons fill, snow settles) | ✅ | ✅ |
+| `/localweather` shows the weather where you stand | ✅ | ✅ |
+
+The weather itself runs on the server, so it is the same for everyone. What a
+player without the mod is missing is the drawing of it: the mod replaces
+Minecraft's world-wide weather with its zones, and only the mod can show them.
+So they get a clear sky even in a storm, while the rain still does everything
+rain does around them. Install it on both sides to see the weather.
+
 ## Versions & loaders
 
 | Minecraft | Build target | Fabric API | Java |
@@ -103,11 +122,14 @@ For example, on Minecraft 26.1.2: `localweather-1.5.0+26.1.2.jar` for Fabric,
 | 26.1, 26.1.1, 26.1.2 | `-Pmc=26.1.2` (default) | 0.155.3+26.1.2 | 25 |
 | 26.2 | `-Pmc=26.2` | 0.159.0+26.2 | 25 |
 | 26.3 | `-Pmc=26.3` | 0.161.0+26.3 | 25 |
+| 26.4 | `-Pmc=26.4` | 0.169.3+26.4 | 25 |
 | 26.4-snapshot-1 | `-Pmc=26.4-snapshot-1` | 0.161.1+26.4 | 25 |
 | 26.4-snapshot-2 | `-Pmc=26.4-snapshot-2` | 0.162.1+26.4 | 25 |
 | 26.4-snapshot-3 | `-Pmc=26.4-snapshot-3` | 0.162.2+26.4 | 25 |
 | 26.4-snapshot-4 | `-Pmc=26.4-snapshot-4` | 0.164.0+26.4 | 25 |
 | 26.4-snapshot-5 | `-Pmc=26.4-snapshot-5` | 0.165.0+26.4 | 25 |
+
+26.4 needs Fabric Loader 0.20 or newer.
 
 Each 26.4 snapshot has its own jar, built against the Fabric API made for that
 snapshot. They are Fabric only. Snapshots 4 and 5 need Fabric Loader 0.20 or

@@ -40,7 +40,10 @@ public final class NeoForgeLocalWeather {
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar(MOD_ID);
+        // Optional, so players without the mod can still join: NeoForge
+        // refuses a client that lacks a required payload. They get the
+        // server-side weather and a clear sky, and the sync skips them.
+        PayloadRegistrar registrar = event.registrar(MOD_ID).optional();
 
         registrar.playToClient(
                 WeatherPayloads.WeatherUpdatePayload.ID,
