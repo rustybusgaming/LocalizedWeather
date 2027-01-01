@@ -2,6 +2,7 @@ package net.fentbusgaming.localweather.weather;
 
 import net.minecraft.world.level.storage.LevelResource;
 import net.fentbusgaming.localweather.config.LocalWeatherConfig;
+import net.fentbusgaming.localweather.mixin.ServerLevelInvoker;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -214,7 +215,9 @@ public class WeatherZoneManager {
             if (!world.isLoaded(target) || !world.isRainingAt(target)) continue;
 
             if (!(LIGHTNING_TYPE.create(world, EntitySpawnReason.EVENT) instanceof LightningBolt bolt)) continue;
-            bolt.snapTo(Vec3.atBottomCenterOf(target));
+            // Vanilla returns the position above the rod. Keep the zone's target if none qualifies.
+            BlockPos strike = ((ServerLevelInvoker) world).localweather$findLightningRod(target).orElse(target);
+            bolt.snapTo(Vec3.atBottomCenterOf(strike));
             world.addFreshEntity(bolt);
         }
     }
